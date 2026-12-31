@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inventario – Lista 2 (25/12/2026)</title>
+<meta name="claude:search" content="Lista de inventario en una tabla, con cantidad, unidad, producto, presentación, unidades por paquete, total de unidades y observación.">
+<style>
+:root{color-scheme:light;--bg:#f3f6f4;--card:#fff;--ink:#17231d;--line:#cfdad3;--head:#1f5c45;--on:#fff;--alt:#eaf1ed}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111a15;--card:#18231d;--ink:#e6eee9;--line:#33463b;--head:#8fd0b0;--on:#0e1a14;--alt:#1f2d25}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111a15;--card:#18231d;--ink:#e6eee9;--line:#33463b;--head:#8fd0b0;--on:#0e1a14;--alt:#1f2d25}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;padding:24px 14px;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif}
+main{max-width:980px;margin:auto}h1{font-size:1.4rem;margin:0 0 16px}
+.w{width:fit-content;max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:auto}th:not(:nth-child(4)):not(:nth-child(6)){white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--head);color:var(--on)}tbody tr:nth-child(even){background:var(--alt)}
+.n{text-align:center}
+input{width:auto;min-width:100%;field-sizing:content;box-sizing:border-box;border:1px solid transparent;background:transparent;color:inherit;font:inherit;padding:4px}
+input:hover{border-color:var(--line)}td{padding:3px}
+button{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+#add{background:var(--head);color:var(--on);font-weight:600}
+td.a{background:var(--card);white-space:nowrap;text-align:center}
+.a button{padding:6px;margin:0 2px;line-height:0}.a .del{color:#c0392b}
+input[readonly]{border-color:transparent}tr.ed input{border-color:var(--head)}.qty .mv{min-width:40px;min-height:36px;line-height:1;font-size:1.3rem;font-weight:700}
+#q{width:100%;max-width:360px;border:1px solid var(--line);border-radius:6px;padding:9px;margin-top:10px;background:var(--card)}
+tr[hidden]{display:none!important}tr.cero td:first-child{box-shadow:inset 4px 0 #c0392b}
+@media (max-width:700px){
+body{padding:16px 10px;font-size:16px}
+.w{width:auto;overflow:visible;border:0;background:none}
+table,tbody,tr,td{display:block;width:auto}thead{display:none}
+tr{border:1px solid var(--line);border-radius:8px;background:var(--card);margin-bottom:10px;padding:6px}
+tbody tr:nth-child(even){background:var(--card)}
+td,.n{display:flex;gap:8px;align-items:center;border:0;text-align:left}
+td::before{content:attr(data-l);flex:0 0 38%;opacity:.7;font-size:.85rem}
+td input{flex:1;min-width:0;width:100%;field-sizing:fixed;text-align:left!important;font-size:16px}
+tr.cero{border-color:#c0392b}tr.cero td:first-child{box-shadow:none}
+td.a{justify-content:flex-end;flex-wrap:wrap}td.a::before{display:none}
+#add,#xls,#pdf{min-height:44px;margin-bottom:6px}
+}
+nav{margin:0 0 14px;border-bottom:1px solid var(--line)}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;min-height:44px}
+nav button[aria-current]{border-bottom-color:var(--head);font-weight:700}
+td.qty{white-space:nowrap}.qty input{width:3.5em;min-width:0;field-sizing:fixed}
+.qty .mv{padding:2px 8px;vertical-align:middle}
+@media (max-width:700px){.qty input{flex:0 0 3.5em;width:3.5em;text-align:center!important}}
+body:not([data-rol=admin]) :is(#add,#t-mov,td.a,thead th:last-child){display:none}
+#ses{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:18px;width:min(300px,85vw)}
+dialog::backdrop{background:#0008}
+dialog input{width:100%;border-color:var(--line);font-size:16px;padding:9px;field-sizing:fixed}
+</style></head><body><main><h1>Inventario – Lista 2 (25/12/2026)</h1><p id="ses"><span id="rol">Solo lectura</span><button type="button" id="in">Ingresar con clave</button></p><nav><button id="t-inv">Inventario</button> <button id="t-mov">Movimientos</button></nav><section id="inv"><button id="add">＋ Agregar producto</button> <button id="xls" hidden>Descargar Excel</button> <button id="pdf" hidden>Descargar PDF</button><input id="q" type="search" placeholder="Buscar producto" aria-label="Buscar producto"><p id="st" role="status">Cargando cambios guardados…</p><div class="w"><table><thead><tr><th class="n">N°</th><th class="n">Cantidad</th><th class="">Presentación</th><th class="">Producto</th><th class="n">uni x Present.</th><th class="">Observación</th><th></th></tr></thead><tbody></tbody></table></div></section><section id="mov" hidden><h2 style="font-size:1.1rem">Movimientos de todos los usuarios</h2><p><button id="ver">Actualizar</button></p><ul id="log"></ul></section></main><dialog id="dlg" aria-labelledby="dt"><form method="dialog" id="fk"><p id="dt">Escribe tu clave</p><input id="clave" type="password" autocomplete="off" aria-label="Clave"><p id="err" role="alert"></p><button id="ok">Ingresar</button> <button type="button" id="no">Cancelar</button></form></dialog><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+const BASE=[[1, "8", "Paquetes", "Tena Slip", "x 20 unidades", "20", ""], [2, "6", "Unidades", "Crema Nivea azul", "", "", ""], [3, "2", "Unidades", "Úreas", "1,250 ml", "", ""], [4, "13", "Paquetes", "Huggies de 240", "Paquetes de 3 unidades", "3", ""], [5, "7", "Unidades", "Aceite", "900 ml", "", ""], [6, "18", "Paquetes", "Cotidian", "144 unidades en total", "8", ""], [7, "11", "Cajas", "Guantes", "", "", ""], [8, "2", "Cajas", "Anís", "100 unidades", "100", ""], [9, "1", "Caja", "Té", "100 unidades", "100", ""], [10, "12", "Paquetes", "Huggies de 192", "x 4", "4", ""], [11, "37", "Paquetes", "Fideo cabello de ángel", "", "", ""], [12, "8", "Unidades", "Fideo coditos", "", "", ""], [13, "12", "Unidades", "Spaghetti Don Vittorio", "", "", ""], [14, "10", "Unidades", "Lavas", "", "", ""], [15, "2", "Bolsas", "Kirma clásico", "500 g", "", ""], [16, "4", "Unidades", "Azúcar Cartavio", "5 kg", "", ""], [17, "4", "Unidades", "Arroz Costeño", "5 kg", "", ""], [18, "13", "Unidades", "Lejía Clorox", "860 ml", "", ""], [19, "15", "Unidades", "Lejía Clorox", "668 ml", "", ""], [20, "2", "Unidades", "Detergente Ariel", "8 kg", "", ""], [21, "1", "Unidad", "Marsella", "8 kg", "", "Sellado"], [22, "1", "Unidad", "Marsella", "8 kg", "", "Abierto"], [23, "9", "Unidades", "Quitagrasa", "", "", ""], [24, "24", "Unidades", "Paquetes de servilletas Elite", "", "", ""], [25, "34", "Rollos", "Papel toalla", "", "", ""], [26, "2", "Paquetes", "Papel higiénico", "48 rollos", "48", "Sellado"], [27, "1", "Paquete", "Papel higiénico", "29 unidades", "29", "Bolsa abierta"], [28, "3", "Unidades", "Frejol canario Costeño", "500 g", "", ""], [29, "3", "Unidades", "Papas secas", "500 g", "", ""], [30, "2", "Unidades", "Pallares", "500 g", "", ""], [31, "2", "Unidades", "Panetón Tottus", "", "", ""], [32, "1", "Unidad", "Panetón Todino", "", "", ""], [33, "10", "Paquetes", "Soda San Jorge", "6 c/u", "6", ""], [34, "2", "Bolsas", "Algodón", "100 g", "", ""], [35, "2", "Unidades", "Hisopos", "300 unidades", "300", ""], [36, "5", "Unidades", "Mandilones celestes", "", "", ""], [37, "1", "Caja", "Sazonador Sibarita", "84 sobres", "84", ""]];
+const L=['Cantidad','Presentación','Producto','Observación'];
+function conv(v){return v.length<6?[...v]:[v[0],v[1],[v[2],v[3]].filter(Boolean).join(', '),[v[4]&&v[4]+' por paq.',v[5]].filter(Boolean).join(' · ')]}
+const rows=new Map(BASE.map(r=>[String(r[0]),{n:r[0],v:conv(r.slice(1))}]));
+const tb=document.querySelector('tbody'),st=document.getElementById('st'),add=document.getElementById('add');
+// Pega aquí la URL de la aplicación web de Apps Script (termina en /exec)
+const API='https://script.google.com/macros/s/AKfycbyz5aOhaMOD8irO3jCmqjqidvdI1i0Sb7uxauAGWq0kIhSweEFNFwRWTf--7QMlxeP6Iw/exec';
+let rol='',nombre='',clave='',despues=null;
+const $=i=>document.getElementById(i);
+function pedir(luego){despues=luego||null;$('clave').value='';$('err').textContent='';$('dlg').showModal()}
+function sesion(r,c,n){rol=r;nombre=n||'';clave=c;document.body.dataset.rol=r;$('rol').textContent=r?nombre:'Solo lectura';$('in').textContent=r?'Salir':'Ingresar con clave'}
+const call=o=>fetch(API,{method:'POST',body:JSON.stringify({clave,...o})}).then(r=>r.json()).then(r=>{if(r.error)throw new Error(r.error);return r});
+function baseOf(id){const r=BASE.find(x=>String(x[0])===id);return r?{n:r[0],v:conv(r.slice(1))}:null}
+async function verLog(){const ul=$('log');if(rol!=='admin'){ul.textContent='';return}ul.textContent='Cargando…';
+ try{const l=(await call({a:'log'})).log;ul.textContent=l.length?'':'Aún no hay movimientos.';for(const f of l){const li=document.createElement('li');li.textContent=f.filter(Boolean).join(' · ');ul.append(li)}}catch(e){ul.textContent=e.message}}
+$('ver').onclick=verLog;
+$('in').onclick=()=>{if(!rol)return pedir();for(const tr of tb.children)edit(tr,false);sesion('','');$('log').textContent='';location.hash='inventario'};
+$('no').onclick=()=>$('dlg').close();
+$('fk').onsubmit=async e=>{e.preventDefault();const c=$('clave').value;$('ok').disabled=true;
+ try{if(!API)throw new Error('Falta pegar la URL de Apps Script en index.html');const r=await call({a:'login',clave:c});
+  if($('dlg').open){sesion(r.rol,c,r.nombre);$('dlg').close();if(despues)despues();verLog()}}
+ catch(x){$('err').textContent=x.message}$('ok').disabled=false};
+function total(v){if(v[4]!=null&&v[4]!=='')return v[4];const m=v[3].match(/(\d+) por paq/i),a=Number(v[0]);return m&&v[0]!==''&&isFinite(a)?a*m[1]:''}
+function draw(){
+ const list=[...rows].sort((a,b)=>a[1].n-b[1].n);
+ for(const tr of [...tb.children]){const r=rows.get(tr.dataset.id);if(!r||r.del)tr.remove()}
+ for(const [id,r] of list){if(r.del)continue;
+  let tr=tb.querySelector(`[data-id="${id}"]`);
+  if(!tr){tr=tb.insertRow();tr.dataset.id=id;tr.insertCell().className='n';
+   L.forEach((l,i)=>{if(i==3){const t=document.createElement('input');t.dataset.i=4;t.inputMode='decimal';t.style.textAlign='center';t.readOnly=true;t.setAttribute('aria-label','uni x Present.');tr.insertCell().append(t);t.oninput=()=>{const cur=rows.get(id);cur.v=cur.v.slice();cur.v[4]=t.value;clearTimeout(t.t);t.t=setTimeout(()=>save(id),1500)};t.onchange=()=>{clearTimeout(t.t);draw();save(id)}}const c=tr.insertCell(),x=document.createElement('input');x.dataset.i=i;x.setAttribute('aria-label',l);if(i==0){x.inputMode='decimal';x.style.textAlign='center'}c.append(x);
+    x.oninput=()=>{const cur=rows.get(id);cur.v=cur.v.slice();cur.v[i]=x.value;if(i==0||i==3)cur.v[4]='';draw();clearTimeout(x.t);x.t=setTimeout(()=>save(id),1500)};x.onchange=()=>{clearTimeout(x.t);save(id)}});
+   const act=tr.insertCell();act.className='a';
+   const e=btn(act,PEN,'Modificar'),d=btn(act,BIN,'Eliminar');d.className='del';
+   for(const x of tr.querySelectorAll('input'))x.readOnly=true;
+   const qc=tr.cells[1],less=btn(qc,'−','Consumí 1'),more=btn(qc,'+','Ingresó 1');qc.prepend(less);qc.className='n qty';less.className=more.className='mv';
+   less.onclick=()=>move(id,-1);more.onclick=()=>move(id,1);
+   e.onclick=()=>rol==='admin'&&edit(tr,!tr.classList.contains('ed'));
+   d.onclick=()=>{if(d.dataset.ok){rows.get(id).del=true;draw();save(id)}else{d.dataset.ok=1;d.innerHTML='¿Seguro?';d.style.lineHeight=1.2;setTimeout(()=>{delete d.dataset.ok;d.innerHTML=BIN;d.style.lineHeight=''},3000)}};
+  }
+  tr.cells[0].textContent=r.n;
+  ['N°','Cantidad','Presentación','Producto','uni x Present.','Observación'].forEach((l,i)=>tr.cells[i].dataset.l=l);
+  tr.classList.toggle('cero',r.v[0]!==''&&Number(r.v[0])===0);
+  if(!CSS.supports('field-sizing','content'))setTimeout(()=>{for(const x of tr.querySelectorAll('input:not([data-i="0"])'))x.size=Math.max(1,x.value.length)});
+  for(const x of tr.querySelectorAll('input'))if(x!==document.activeElement)x.value=x.dataset.i==4?total(r.v):r.v[x.dataset.i];
+ }
+}
+const svg=p=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${p}"/></svg>`;
+const PEN=svg('M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4'),BIN=svg('M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'),OK=svg('M5 13l4 4L19 7');
+function btn(c,icon,l){const b=document.createElement('button');b.type='button';b.innerHTML=icon;b.title=l;b.setAttribute('aria-label',l);c.append(b);return b}
+function edit(tr,on){tr.classList.toggle('ed',on);for(const x of tr.querySelectorAll('input'))x.readOnly=!on;const b=tr.querySelector('.a button'),l=on?'Terminar de modificar':'Modificar';b.innerHTML=on?OK:PEN;b.title=l;b.setAttribute('aria-label',l);if(on)tr.querySelector('input').focus()}
+const q=document.getElementById('q'),moves=new Map();
+function filter(){const t=q.value.trim().toLowerCase();for(const tr of tb.children){const r=rows.get(tr.dataset.id);tr.hidden=!!t&&!r.v[2].toLowerCase().includes(t)}}
+q.oninput=filter;
+function tab(){const m=location.hash==='#movimientos';for(const [id,on] of [['inv',!m],['mov',m]]){document.getElementById(id).hidden=!on;const b=document.getElementById('t-'+id);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}if(m)verLog()}
+document.getElementById('t-inv').onclick=()=>{location.hash='inventario'};document.getElementById('t-mov').onclick=()=>{location.hash='movimientos'};onhashchange=tab;if(location.hash)location.hash='inventario';
+function drawLog(){}
+function move(id,k){if(!rol)return pedir(()=>move(id,k));const r=rows.get(id),c=Number(r.v[0]);if(r.v[0]===''||!isFinite(c)||c+k<0){st.textContent=k<0?'No queda stock para descontar.':'Revisa la cantidad de este producto.';return}
+ r.v=r.v.slice();r.v[0]=String(Math.round((c+k)*100)/100);r.v[4]='';draw();send({a:'move',id,k,base:baseOf(id)})}
+function rec(id){const r=rows.get(id);return {n:r.n,v:r.v,del:!!r.del}}
+function save(id){send({a:'save',id,rec:rec(id),base:baseOf(id)})}
+let cola=Promise.resolve(),enCurso=0;
+function send(o){o={...o,clave};enCurso++;st.textContent='Guardando…';
+ cola=cola.then(()=>call(o)).then(()=>{st.textContent='Cambios guardados'},e=>{st.textContent='No se guardó: '+e.message}).then(()=>{if(!--enCurso)pull()})}
+async function pull(){if(!API||enCurso||tb.querySelector('tr.ed'))return;
+ try{const r=await call({a:'load'});if(enCurso||tb.querySelector('tr.ed'))return;
+  rows.clear();for(const x of BASE)rows.set(String(x[0]),baseOf(String(x[0])));for(const x of r.items)rows.set(String(x.n),{n:x.n,v:conv(x.v),del:x.del});
+  draw();filter();tb.inert=false;add.disabled=false;if(st.textContent.startsWith('Cargando'))st.textContent=''}
+ catch(e){st.textContent='No se pudo conectar con la base de datos.'}}
+add.onclick=()=>{const n=Math.max(0,...[...rows.values()].map(r=>r.n))+1,id=String(n);rows.set(id,{n,v:['','','','']});draw();save(id);edit(tb.querySelector(`[data-id="${id}"]`),true)};
+draw();tb.inert=true;add.disabled=true;
+if(API){pull();setInterval(pull,15000)}else st.textContent='Falta conectar la base de datos: pega la URL de Apps Script en index.html.';
+(async()=>{
+ const dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}};
+ const TITLE=document.title,HEAD=['N°','Cantidad','Presentación','Producto','uni x Present.','Observación'],num=x=>x!==''&&isFinite(Number(x))?Number(x):x;
+ const data=()=>[...rows.values()].filter(r=>!r.del).sort((a,b)=>a.n-b.n).map(r=>[r.n,num(r.v[0]),r.v[1],r.v[2],total(r.v),r.v[3]]);
+ function button(id,ext,make){const b=document.getElementById(id);b.hidden=false;b.onclick=async()=>{try{await dl.save({filename:'inventario-25-12-2026.'+ext,data:make()});st.textContent='Descarga lista.'}catch(e){st.textContent='No se descargó el archivo: '+(e&&(e.code||e.message)||'cancelado')}}}
+ button('xls','xlsx',()=>{const ws=XLSX.utils.aoa_to_sheet([[TITLE],HEAD,...data()]);ws['!cols']=[5,10,14,42,15,28].map(w=>({wch:w}));ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:5}}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Lista');return new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});
+ button('pdf','pdf',()=>{const d=new jspdf.jsPDF();d.setFontSize(14);d.text(TITLE,14,15);d.autoTable({startY:20,head:[HEAD],body:data(),styles:{fontSize:8},headStyles:{fillColor:[31,92,69]}});return d.output('blob')});
+})();
+</script></html>
